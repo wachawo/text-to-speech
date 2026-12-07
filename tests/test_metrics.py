@@ -238,3 +238,19 @@ def test_warmup_counts_a_validation_error_like_a_request(app_module, registry, m
     assert engine["warm"] is False
     assert engine["failures"] == 0
     assert any("Synthesis warmup: engine=fakeengine" in record.getMessage() for record in caplog.records)
+
+
+@pytest.mark.parametrize(("language", "expected"), [("ru", "Привет."), ("en", "Hello."), ("xx", "Hello.")])
+def test_warmup_sends_a_word_in_the_server_language(app_module, registry, monkeypatch, make_wav, language, expected):
+    """The warmup says a word engines can pronounce, so Silero and Qwen do not refuse it and stay cold."""
+    sent = {}
+
+    def record(text, engine=None, language=None, voice=None):
+        """Remember what the warmup asked for and answer with audio."""
+        sent.update(text=text, language=language)
+        return make_wav()
+
+    monkeypatch.setattr(app_module, "TTS_LANGUAGE_DEFAULT", language)
+    engine = warm_up(app_module, monkeypatch, record)
+    assert sent == {"text": expected, "language": language}
+    assert engine["warm"] is True

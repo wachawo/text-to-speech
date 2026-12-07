@@ -158,6 +158,23 @@ DISCONNECT_HEADER = "X-TTS-Disconnect-Id"
 DISCONNECT_EVENTS: dict[str, threading.Event] = {}
 
 
+# A short word per server language for the warmup: an engine that refuses
+# text it cannot pronounce (Silero, Qwen) would refuse "." and stay cold.
+WARMUP_TEXTS = {
+    "en": "Hello.",
+    "ru": "Привет.",
+    "uk": "Привіт.",
+    "de": "Hallo.",
+    "fr": "Bonjour.",
+    "es": "Hola.",
+    "it": "Ciao.",
+    "pt": "Olá.",
+    "zh": "你好。",
+    "ja": "こんにちは。",
+    "ko": "안녕하세요.",
+}
+
+
 def init_engine_pool(size: int = TTS_POOL_SIZE) -> None:
     """Warm each preloaded engine cache and seed pool with N tokens.
 
@@ -174,6 +191,7 @@ def init_engine_pool(size: int = TTS_POOL_SIZE) -> None:
         logger.info("TTS_POOL_SIZE=0 → unlimited concurrency, no warmup")
         return
 
+    warmup_text = WARMUP_TEXTS.get(TTS_LANGUAGE_DEFAULT, WARMUP_TEXTS["en"])
     for engine in TTS_ENGINES:
         if engine in ("gtts", "pyttsx3"):
             # Nothing to load for these, so they count as warm from the start.
@@ -184,10 +202,10 @@ def init_engine_pool(size: int = TTS_POOL_SIZE) -> None:
         try:
             # Through synthesize(), so the warmup logs its Synthesis line and
             # counts in /metrics by the same rules as a request: a
-            # ValidationError (Silero has nothing to say for ".") is not an
-            # engine failure. The app context gives synthesize() its `g`.
+            # ValidationError is not an engine failure. The app context gives
+            # synthesize() its `g`.
             with app.app_context():
-                synthesize(".", engine, TTS_LANGUAGE_DEFAULT, label="warmup")
+                synthesize(warmup_text, engine, TTS_LANGUAGE_DEFAULT, label="warmup")
             metrics.set_warm(engine, True)
             logger.info(f"Warmup OK {engine} ({time.monotonic() - start_time:.2f}s)")
         except Exception as exc:
