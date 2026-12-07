@@ -61,6 +61,9 @@
   equals the tag before it builds and publishes.
 
 #### Fixed
+- The server warmup says a short greeting in `TTS_LANGUAGE` (English for a
+  language without one) instead of `.`, which `silerotts` and `qwentts`
+  refused, so both stayed `tts_engine_warm 0` after loading.
 - `ttsgen.conf.example` no longer sets `TTS_TOKENS=` and `TTS_TOKEN=` to empty
   values: a copy in `./ttsgen.conf` loads before `./.env` and switched server
   auth off although `./.env` set the tokens.
