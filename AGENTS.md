@@ -11,7 +11,8 @@ and absent in a fresh clone; read it when it is present.
 
 `text-to-speech` puts several speech-synthesis engines behind one interface:
 online gTTS, and offline pyttsx3/espeak, Piper, Silero, Kokoro, Coqui XTTS
-(the Idiap community fork) and Bark. The same code is reachable four ways:
+(the Idiap community fork), Qwen3-TTS and Bark. The same code is reachable
+four ways:
 
 - CLIs: `ttsgen` (synthesize locally), `ttsapi` (the synthesis and output
   flags of `ttsgen` against a remote server; it has no `-I`, `-n`, `-m`, `-w`),

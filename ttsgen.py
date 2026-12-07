@@ -120,7 +120,7 @@ Environment Configuration:
         "-I",
         "--install",
         metavar="ENGINE",
-        help="Install an engine (pipertts, silerotts, coquitts, barktts, kokorotts) and exit",
+        help="Install an engine (pipertts, silerotts, coquitts, barktts, kokorotts, qwentts) and exit",
     )
 
     # Non-interactive flag — only meaningful with --install

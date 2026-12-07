@@ -8,12 +8,12 @@
 
 ![La schermata Studio dell'interfaccia web](https://raw.githubusercontent.com/wachawo/text-to-speech/main/docs/images/studio.png)
 
-`text-to-speech` ti permette di lavorare con diversi motori di sintesi vocale attraverso un'unica interfaccia. Puoi iniziare con il gTTS online e passare in seguito a Piper, Silero, Coqui, Bark o Kokoro locali - senza riscrivere i comandi della CLI, il codice Python o l'integrazione HTTP.
+`text-to-speech` ti permette di lavorare con diversi motori di sintesi vocale attraverso un'unica interfaccia. Puoi iniziare con il gTTS online e passare in seguito a Piper, Silero, Coqui, Bark, Kokoro o Qwen locali - senza riscrivere i comandi della CLI, il codice Python o l'integrazione HTTP.
 
 Il progetto è adatto all'uso locale, all'automazione e all'esecuzione di un proprio server TTS sulla rete.
 
 * **Un solo modo di lavorare con motori diversi.** Scegli il motore di cui hai bisogno e richiamalo tramite la CLI (`ttsgen`), l'API Python (`libs.api`) o l'API HTTP.
-* **Puoi lavorare completamente in locale.** Piper, Silero, Coqui, Bark, Kokoro e `pyttsx3` funzionano tutti sulla tua macchina.
+* **Puoi lavorare completamente in locale.** Piper, Silero, Coqui, Bark, Kokoro, Qwen e `pyttsx3` funzionano tutti sulla tua macchina.
 * **È incluso un server HTTP pronto all'uso.** `ttssrv` carica il modello all'avvio e serve le richieste da altre macchine sulla tua rete locale.
 
 ### Motori
@@ -26,9 +26,10 @@ Il progetto è adatto all'uso locale, all'automazione e all'esecuzione di un pro
 | `silerotts` | ✅      | CPU           | ★★★★    | sintesi in russo e una configurazione locale leggera |
 | `kokorotts` | ✅      | CPU           | ★★★★    | sintesi offline multilingue                      |
 | `coquitts`  | ✅      | CPU / **GPU** | ★★★★★   | voci di alta qualità e clonazione vocale         |
+| `qwentts`   | ✅      | CPU / **GPU** | ★★★★★   | voci naturali e clonazione vocale in 10 lingue   |
 | `barktts`   | ✅      | CPU / **GPU** | ★★★★★   | parlato espressivo, emozioni, musica e canto     |
 
-`gtts`, `pyttsx3`, `pipertts`, `silerotts` e `kokorotts` funzionano bene su CPU. `coquitts` e `barktts` possono funzionare anche senza una GPU, ma la sintesi è notevolmente più lenta - per loro è consigliata una scheda grafica compatibile con CUDA.
+`gtts`, `pyttsx3`, `pipertts`, `silerotts` e `kokorotts` funzionano bene su CPU. `coquitts`, `qwentts` e `barktts` possono funzionare anche senza una GPU, ma la sintesi è notevolmente più lenta - per loro è consigliata una scheda grafica compatibile con CUDA.
 
 ### Installazione
 
@@ -268,7 +269,7 @@ ttsapi -i long.txt --output play,file --file out.mp3
 ```text
 text-to-speech/
 ├── ttsgen.py / ttsplay.py / ttsrec.py / ttsapi.py   # comandi CLI
-├── engines/        # motori: gTTS, Piper, Silero, Coqui, Bark, Kokoro e altri
+├── engines/        # motori: gTTS, Piper, Silero, Coqui, Bark, Kokoro, Qwen e altri
 ├── libs/           # nucleo condiviso: API, strumenti, riproduzione, eccezioni
 ├── install/        # installatori per ttsgen --install <engine>
 ├── ttssrv/         # server HTTP Flask

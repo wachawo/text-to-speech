@@ -12,15 +12,17 @@ lives in the [README](../README.md#engines); it is not repeated here.
 
 ### Best Engines by Language
 
-- **English**: pipertts, kokorotts, coquitts, barktts
-- **Russian**: silerotts, pipertts, coquitts, barktts
-- **Spanish/French/German**: pipertts, coquitts, barktts, gtts
+- **English**: pipertts, kokorotts, coquitts, qwentts, barktts
+- **Russian**: silerotts, pipertts, coquitts, qwentts, barktts
+- **Spanish/French/German**: pipertts, coquitts, qwentts, barktts, gtts
+- **Chinese/Japanese/Korean**: qwentts, kokorotts, coquitts
 - **100+ languages**: gtts (online), coquitts (offline)
 
 ### Recommendations
 
 - **Fast offline + good quality**: pipertts or silerotts
-- **Best quality with GPU**: coquitts or barktts
+- **Best quality with GPU**: coquitts, qwentts or barktts
+- **Voice cloning**: coquitts or qwentts
 - **Emotions/music**: barktts (only option)
 - **Russian language**: silerotts
 - **Simple online**: gtts
@@ -68,7 +70,13 @@ lives in the [README](../README.md#engines); it is not repeated here.
 - Install: `ttsgen --install kokorotts` (kokoro-onnx + onnxruntime + soundfile)
 - Docs: docs/KOKOROTTS.md
 
-Engines that depend on PyTorch (silerotts, coquitts, barktts) get it from an
+**qwentts**
+- Pros: Natural voices, nine preset speakers, voice cloning from the shared samples, 10 languages, Apache-2.0
+- Cons: GPU recommended (slow on CPU), about 7 GB of checkpoints, about real time on a GPU
+- Install: `ttsgen --install qwentts` (torch from the right wheel index, `qwen-tts` without its pinned dependencies, the CustomVoice and Base checkpoints)
+- Docs: docs/QWENTTS.md
+
+Engines that depend on PyTorch (silerotts, coquitts, barktts, qwentts) get it from an
 explicit wheel index, `https://download.pytorch.org/whl/cpu` or
 `https://download.pytorch.org/whl/cu121`. The default PyPI index ships wheels
 built for a newer CUDA that fail on NVIDIA drivers below about 580, which is why
@@ -80,7 +88,7 @@ only supported path.
 
 Every engine with model files reads one environment variable, `<ENGINE>_MODELS`:
 `PIPERTTS_MODELS`, `SILEROTTS_MODELS`, `COQUITTS_MODELS`, `BARKTTS_MODELS`,
-`KOKOROTTS_MODELS`. `ttsgen --install <engine>` asks once where the models
+`KOKOROTTS_MODELS`, `QWENTTS_MODELS`. `ttsgen --install <engine>` asks once where the models
 should go (`install/common.py:resolve_models_dir`):
 
 1. **Default** - the system location of that engine, for example
@@ -115,7 +123,8 @@ engines/
 ├── silerotts.py      # Silero TTS (offline, Russian)
 ├── coquitts.py       # Coqui TTS (offline, best quality)
 ├── barktts.py        # Bark TTS (offline, emotions)
-└── kokorotts.py      # Kokoro TTS (offline, ONNX, multi-language)
+├── kokorotts.py      # Kokoro TTS (offline, ONNX, multi-language)
+└── qwentts.py        # Qwen3-TTS (offline, preset speakers, voice cloning)
 ```
 
 Drop a new `engines/<name>.py` to add an engine - see [Creating a Custom Engine](#creating-a-custom-engine) below.

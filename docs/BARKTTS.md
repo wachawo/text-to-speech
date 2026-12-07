@@ -202,7 +202,8 @@ engine does not expose them: it picks one fixed preset per `--language`
 (`engines/barktts.py:get_speaker_for_language`, for example `v2/en_speaker_6`
 for English and `v2/ru_speaker_0` for Russian) and ignores the `voice`
 parameter. Voice choice is available in silerotts (speakers), kokorotts
-(`KOKOROTTS_VOICE`) and coquitts (reference samples).
+(`KOKOROTTS_VOICE`), coquitts (reference samples) and qwentts (speakers and
+reference samples).
 
 ### Emotion Control
 

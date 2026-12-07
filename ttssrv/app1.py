@@ -60,6 +60,7 @@ from libs.sample_resolver import (  # noqa: E402
     list_sample_files,
     sample_path_for_voice,
 )
+from libs.tempfiles import safe_unlink  # noqa: E402
 from libs.tools import validate_language  # noqa: E402
 from ttssrv import history, metrics  # noqa: E402
 from ttssrv.openai_compat import (  # noqa: E402
@@ -609,7 +610,7 @@ def voices_upload():
 @app.route("/api/voices/<name>", methods=["DELETE"])
 @token_required
 def voices_delete(name: str):
-    """Remove a coquitts voice sample, the COQUITTS_SAMPLE default included.
+    """Remove a coquitts voice sample and its qwentts transcript, the COQUITTS_SAMPLE default included.
 
     Deleting the default is allowed on purpose: a request without `voice` then
     fails with the engine's voice_sample_missing message, which names the file
@@ -620,6 +621,9 @@ def voices_delete(name: str):
     if not os.path.isfile(target):
         abort(404)
     os.remove(target)
+    # The qwentts transcript goes with its sample: a WAV recorded later under the
+    # same name would otherwise be cloned against words it does not say.
+    safe_unlink(os.path.splitext(target)[0] + ".txt")
     logger.info(f"[{get_req_id()}] Voice '{form['name']}' deleted: {target}")
     return jsonify({"result": True}), 200
 

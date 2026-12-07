@@ -57,11 +57,12 @@ DEFAULT_USER_CONFIG = """\
 # COQUITTS_SAMPLE=~/.config/ttsgen.wav
 # COQUITTS_SAMPLES=samples
 
-# Piper / Silero / Bark / Kokoro model directories (defaults: cache/<engine>/ in project root)
+# Piper / Silero / Bark / Kokoro / Qwen3-TTS model directories (defaults: cache/<engine>/ in project root)
 # PIPERTTS_MODELS=cache/pipertts
 # SILEROTTS_MODELS=cache/silerotts
 # BARKTTS_MODELS=cache/barktts
 # KOKOROTTS_MODELS=cache/kokorotts
+# QWENTTS_MODELS=cache/qwentts
 
 # HTTP client (used by `ttsapi` to reach a remote `ttssrv`)
 # TTS_URL=http://localhost:5052

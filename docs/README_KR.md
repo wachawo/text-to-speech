@@ -8,12 +8,12 @@
 
 ![웹 UI의 Studio 화면](https://raw.githubusercontent.com/wachawo/text-to-speech/main/docs/images/studio.png)
 
-`text-to-speech`를 사용하면 하나의 인터페이스를 통해 여러 음성 합성 엔진을 다룰 수 있습니다. 온라인 gTTS로 시작한 뒤 로컬 Piper, Silero, Coqui, Bark, Kokoro로 전환할 수 있습니다 - CLI 명령어, Python 코드, HTTP 연동을 다시 작성하지 않고도 말입니다.
+`text-to-speech`를 사용하면 하나의 인터페이스를 통해 여러 음성 합성 엔진을 다룰 수 있습니다. 온라인 gTTS로 시작한 뒤 로컬 Piper, Silero, Coqui, Bark, Kokoro, Qwen으로 전환할 수 있습니다 - CLI 명령어, Python 코드, HTTP 연동을 다시 작성하지 않고도 말입니다.
 
 이 프로젝트는 로컬 사용, 자동화, 그리고 네트워크에서 자체 TTS 서버를 운영하는 데 적합합니다.
 
 * **다양한 엔진을 다루는 하나의 방식.** 필요한 엔진을 선택해 CLI(`ttsgen`), Python API(`libs.api`), 또는 HTTP API를 통해 호출하세요.
-* **완전히 로컬에서 작업할 수 있습니다.** Piper, Silero, Coqui, Bark, Kokoro, 그리고 `pyttsx3`는 모두 자신의 컴퓨터에서 실행됩니다.
+* **완전히 로컬에서 작업할 수 있습니다.** Piper, Silero, Coqui, Bark, Kokoro, Qwen, 그리고 `pyttsx3`는 모두 자신의 컴퓨터에서 실행됩니다.
 * **바로 사용할 수 있는 HTTP 서버가 포함되어 있습니다.** `ttssrv`는 시작 시 모델을 로드하고 로컬 네트워크의 다른 컴퓨터에서 오는 요청을 처리합니다.
 
 ### 엔진
@@ -26,9 +26,10 @@
 | `silerotts` | ✅      | CPU           | ★★★★    | 러시아어 음성과 가벼운 로컬 구성               |
 | `kokorotts` | ✅      | CPU           | ★★★★    | 다국어 오프라인 합성                           |
 | `coquitts`  | ✅      | CPU / **GPU** | ★★★★★   | 고품질 음성과 음성 복제                        |
+| `qwentts`   | ✅      | CPU / **GPU** | ★★★★★   | 10개 언어의 자연스러운 음성과 음성 복제        |
 | `barktts`   | ✅      | CPU / **GPU** | ★★★★★   | 표현력 있는 음성, 감정, 음악, 노래             |
 
-`gtts`, `pyttsx3`, `pipertts`, `silerotts`, `kokorotts`는 CPU에서 문제없이 실행됩니다. `coquitts`와 `barktts`도 GPU 없이 실행할 수 있지만 합성이 눈에 띄게 느려집니다 - 이들에는 CUDA 지원 그래픽 카드를 권장합니다.
+`gtts`, `pyttsx3`, `pipertts`, `silerotts`, `kokorotts`는 CPU에서 문제없이 실행됩니다. `coquitts`, `qwentts`, `barktts`도 GPU 없이 실행할 수 있지만 합성이 눈에 띄게 느려집니다 - 이들에는 CUDA 지원 그래픽 카드를 권장합니다.
 
 ### 설치
 
@@ -268,7 +269,7 @@ ttsapi -i long.txt --output play,file --file out.mp3
 ```text
 text-to-speech/
 ├── ttsgen.py / ttsplay.py / ttsrec.py / ttsapi.py   # CLI 명령어
-├── engines/        # 엔진: gTTS, Piper, Silero, Coqui, Bark, Kokoro 등
+├── engines/        # 엔진: gTTS, Piper, Silero, Coqui, Bark, Kokoro, Qwen 등
 ├── libs/           # 공유 코어: API, 도구, 재생, 예외
 ├── install/        # ttsgen --install <engine>용 설치 프로그램
 ├── ttssrv/         # Flask HTTP 서버

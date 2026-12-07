@@ -11,6 +11,7 @@
 #   ttsgen --install silerotts       # torch + torchaudio + omegaconf + models
 #   ttsgen --install coquitts        # coqui-tts (Idiap fork) + torch + transformers
 #   ttsgen --install barktts         # bark (git) + scipy + numpy (~10–15 GB models)
+#   ttsgen --install qwentts         # qwen-tts + torch + two Qwen3-TTS checkpoints (~7 GB)
 #
 # `ttsgen --install <engine>` picks the correct PyTorch wheel index (cpu /
 # cu121), respects driver constraints, persists the model directory to

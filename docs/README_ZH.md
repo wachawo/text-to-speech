@@ -8,12 +8,12 @@
 
 ![Web UI 的 Studio 界面](https://raw.githubusercontent.com/wachawo/text-to-speech/main/docs/images/studio.png)
 
-`text-to-speech` 让你通过一个统一的接口使用多种语音合成引擎。你可以先从在线的 gTTS 开始，之后再切换到本地的 Piper、Silero、Coqui、Bark 或 Kokoro - 无需重写你的 CLI 命令、Python 代码或 HTTP 集成。
+`text-to-speech` 让你通过一个统一的接口使用多种语音合成引擎。你可以先从在线的 gTTS 开始，之后再切换到本地的 Piper、Silero、Coqui、Bark、Kokoro 或 Qwen - 无需重写你的 CLI 命令、Python 代码或 HTTP 集成。
 
 本项目适合本地使用、自动化以及在网络上运行你自己的 TTS 服务器。
 
 * **以同一种方式使用不同的引擎。** 选择你需要的引擎，并通过 CLI（`ttsgen`）、Python API（`libs.api`）或 HTTP API 调用它。
-* **可以完全在本地运行。** Piper、Silero、Coqui、Bark、Kokoro 和 `pyttsx3` 都能在你自己的机器上运行。
+* **可以完全在本地运行。** Piper、Silero、Coqui、Bark、Kokoro、Qwen 和 `pyttsx3` 都能在你自己的机器上运行。
 * **内置了开箱即用的 HTTP 服务器。** `ttssrv` 在启动时加载模型，并为本地网络上的其他机器提供请求服务。
 
 ### 引擎
@@ -26,9 +26,10 @@
 | `silerotts` | ✅      | CPU           | ★★★★    | 俄语语音以及轻量的本地配置                     |
 | `kokorotts` | ✅      | CPU           | ★★★★    | 多语言离线合成                                 |
 | `coquitts`  | ✅      | CPU / **GPU** | ★★★★★   | 高质量声音和声音克隆                           |
+| `qwentts`   | ✅      | CPU / **GPU** | ★★★★★   | 10 种语言的自然声音和声音克隆                  |
 | `barktts`   | ✅      | CPU / **GPU** | ★★★★★   | 富有表现力的语音、情感、音乐和歌唱             |
 
-`gtts`、`pyttsx3`、`pipertts`、`silerotts` 和 `kokorotts` 在 CPU 上运行良好。`coquitts` 和 `barktts` 也可以在没有 GPU 的情况下运行，但合成速度会明显变慢 - 建议为它们配备支持 CUDA 的显卡。
+`gtts`、`pyttsx3`、`pipertts`、`silerotts` 和 `kokorotts` 在 CPU 上运行良好。`coquitts`、`qwentts` 和 `barktts` 也可以在没有 GPU 的情况下运行，但合成速度会明显变慢 - 建议为它们配备支持 CUDA 的显卡。
 
 ### 安装
 
@@ -268,7 +269,7 @@ ttsapi -i long.txt --output play,file --file out.mp3
 ```text
 text-to-speech/
 ├── ttsgen.py / ttsplay.py / ttsrec.py / ttsapi.py   # CLI 命令
-├── engines/        # 引擎：gTTS、Piper、Silero、Coqui、Bark、Kokoro 等
+├── engines/        # 引擎：gTTS、Piper、Silero、Coqui、Bark、Kokoro、Qwen 等
 ├── libs/           # 共享核心：API、工具、播放、异常
 ├── install/        # ttsgen --install <engine> 的安装器
 ├── ttssrv/         # Flask HTTP 服务器
