@@ -36,6 +36,7 @@ services:
       TTS_MAX_SAMPLE_BYTES:       ${TTS_MAX_SAMPLE_BYTES:-16777216}
       TTS_MAX_SAMPLES:            ${TTS_MAX_SAMPLES:-100}
       KOKOROTTS_MODELS:           /opt/cache/kokorotts
+      QWENTTS_MODELS:             /opt/cache/qwentts
       PIPERTTS_MODELS:            /opt/cache/pipertts
       SILEROTTS_MODELS:           /opt/cache/silerotts
       BARKTTS_MODELS:             /opt/cache/barktts

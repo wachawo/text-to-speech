@@ -61,7 +61,7 @@ class VoiceUploadSchema(Schema):
     # A bare file stem, the same rule as libs.sample_resolver.VOICE_NAME_REGEX:
     # no dots or separators, so the name can never leave the samples directory.
     name = fields.Str(required=True, validate=validate.Regexp(r"^[A-Za-z0-9_-]{1,48}\Z"))
-    # Only coquitts clones voices from samples; the other engines have nothing to upload to.
+    # The samples are managed under coquitts; qwentts clones from the same files.
     engine = fields.Str(required=True, validate=validate.OneOf(["coquitts"]))
 
 

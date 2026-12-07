@@ -17,7 +17,7 @@ except ImportError:
     pass
 
 # Engines that ship a dedicated install/<name>.py module.
-INSTALLERS = ("pipertts", "silerotts", "coquitts", "barktts", "kokorotts")
+INSTALLERS = ("pipertts", "silerotts", "coquitts", "barktts", "kokorotts", "qwentts")
 # Engines whose dependencies are already covered by the base requirements.
 NO_INSTALLER_NEEDED = ("gtts", "pyttsx3")
 

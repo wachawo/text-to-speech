@@ -116,6 +116,15 @@ def test_delete_voice_then_404(client, make_wav, samples_dir):
     assert set(resp.get_json().keys()) == {"error", "request_id"}
 
 
+def test_delete_voice_removes_its_transcript(client, make_wav, samples_dir):
+    """The qwentts transcript <name>.txt goes with its sample, so a new WAV under that name is not cloned against it."""
+    assert upload(client, make_wav()).status_code == 201
+    (samples_dir / "maria.txt").write_text("The words of the old recording.", encoding="utf-8")
+    resp = client.delete("/api/voices/maria?engine=coquitts")
+    assert resp.status_code == 200
+    assert not (samples_dir / "maria.txt").exists()
+
+
 def test_delete_default_voice_allowed(client, make_wav, samples_dir, monkeypatch):
     """The voice named by COQUITTS_SAMPLE can be deleted like any other sample."""
     assert upload(client, make_wav()).status_code == 201

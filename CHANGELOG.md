@@ -7,6 +7,16 @@
   returns the ids of the driver voices for that language, the first as the
   default, so the Studio offers a voice select for it.
 - The server logs a warning at start when auth is off (`TTS_TOKENS` empty).
+- The `qwentts` engine (Qwen3-TTS, Apache-2.0): the nine preset speakers of
+  the CustomVoice checkpoint (`QWENTTS_MODEL`, default
+  `Qwen3-TTS-12Hz-1.7B-CustomVoice`) and voice cloning from the shared samples
+  directory with the Base checkpoint (`QWENTTS_CLONE_MODEL`, default
+  `Qwen3-TTS-12Hz-0.6B-Base`); a `<name>.txt` transcript next to a sample
+  enables in-context cloning. Ten languages (en zh ja ko de fr ru pt es it),
+  24 kHz WAV, the default voice `QWENTTS_VOICE` (serena). `ttsgen --install
+  qwentts` installs `qwen-tts` without its pinned dependencies and downloads
+  both checkpoints into `QWENTTS_MODELS` (`cache/qwentts`), skipping those
+  already there.
 
 #### Changed
 - The default API port is 5052 instead of 5000 (`TTS_PORT`, the compose

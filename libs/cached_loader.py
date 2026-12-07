@@ -2,11 +2,11 @@
 # -*- coding: utf-8 -*-
 """Double-checked cached loading shared by the model-holding engines.
 
-Five engines (pipertts, coquitts, silerotts, kokorotts, barktts) keep a
+Six engines (pipertts, coquitts, silerotts, kokorotts, barktts, qwentts) keep a
 process-wide cache of an expensive object (an ONNX session, a torch
 checkpoint, Bark's preloaded weights) and used to spell the same sequence by
-hand: check the cache, take the lock, check again, load, store. Five copies
-of a locking pattern are five places to get it subtly wrong, so it lives
+hand: check the cache, take the lock, check again, load, store. Six copies
+of a locking pattern are six places to get it subtly wrong, so it lives
 here once, where it is audited and tested once.
 """
 

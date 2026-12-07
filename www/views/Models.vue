@@ -132,7 +132,7 @@
    and the overview covers them. */
 var ENGINE_GUIDES = {
   barktts: 'BARKTTS.md', coquitts: 'COQUITTS.md', kokorotts: 'KOKOROTTS.md',
-  pipertts: 'PIPERTTS.md', silerotts: 'SILEROTTS.md',
+  pipertts: 'PIPERTTS.md', qwentts: 'QWENTTS.md', silerotts: 'SILEROTTS.md',
 };
 
 module.exports = {

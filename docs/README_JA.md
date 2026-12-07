@@ -8,12 +8,12 @@
 
 ![Web UIのStudio画面](https://raw.githubusercontent.com/wachawo/text-to-speech/main/docs/images/studio.png)
 
-`text-to-speech` を使えば、複数の音声合成エンジンを1つのインターフェースで扱えます。オンラインのgTTSから始めて、後からローカルのPiper、Silero、Coqui、Bark、Kokoroに切り替えることもできます - CLIコマンド、Pythonコード、HTTP連携を書き直す必要はありません。
+`text-to-speech` を使えば、複数の音声合成エンジンを1つのインターフェースで扱えます。オンラインのgTTSから始めて、後からローカルのPiper、Silero、Coqui、Bark、Kokoro、Qwenに切り替えることもできます - CLIコマンド、Pythonコード、HTTP連携を書き直す必要はありません。
 
 このプロジェクトは、ローカルでの利用、自動化、そしてネットワーク上で自前のTTSサーバーを運用する用途に適しています。
 
 * **異なるエンジンを扱う1つの方法。** 必要なエンジンを選び、CLI（`ttsgen`）、Python API（`libs.api`）、またはHTTP API経由で呼び出します。
-* **完全にローカルで動作させられます。** Piper、Silero、Coqui、Bark、Kokoro、そして `pyttsx3` はすべて自分のマシン上で動きます。
+* **完全にローカルで動作させられます。** Piper、Silero、Coqui、Bark、Kokoro、Qwen、そして `pyttsx3` はすべて自分のマシン上で動きます。
 * **すぐに使えるHTTPサーバーが含まれています。** `ttssrv` は起動時にモデルを読み込み、ローカルネットワーク上の他のマシンからのリクエストに応えます。
 
 ### エンジン
@@ -26,9 +26,10 @@
 | `silerotts` | ✅      | CPU           | ★★★★    | ロシア語の音声と軽量なローカル構成             |
 | `kokorotts` | ✅      | CPU           | ★★★★    | 多言語のオフライン合成                         |
 | `coquitts`  | ✅      | CPU / **GPU** | ★★★★★   | 高品質な音声と音声クローン                     |
+| `qwentts`   | ✅      | CPU / **GPU** | ★★★★★   | 10言語の自然な音声と音声クローン               |
 | `barktts`   | ✅      | CPU / **GPU** | ★★★★★   | 表現豊かな音声、感情、音楽、歌唱               |
 
-`gtts`、`pyttsx3`、`pipertts`、`silerotts`、`kokorotts` はCPUで問題なく動作します。`coquitts` と `barktts` もGPUなしで動かせますが、合成は目に見えて遅くなります - これらにはCUDA対応のグラフィックカードを推奨します。
+`gtts`、`pyttsx3`、`pipertts`、`silerotts`、`kokorotts` はCPUで問題なく動作します。`coquitts`、`qwentts`、`barktts` もGPUなしで動かせますが、合成は目に見えて遅くなります - これらにはCUDA対応のグラフィックカードを推奨します。
 
 ### インストール
 
@@ -268,7 +269,7 @@ ttsapi -i long.txt --output play,file --file out.mp3
 ```text
 text-to-speech/
 ├── ttsgen.py / ttsplay.py / ttsrec.py / ttsapi.py   # CLIコマンド
-├── engines/        # エンジン: gTTS、Piper、Silero、Coqui、Bark、Kokoroなど
+├── engines/        # エンジン: gTTS、Piper、Silero、Coqui、Bark、Kokoro、Qwenなど
 ├── libs/           # 共有コア: API、ツール、再生、例外
 ├── install/        # ttsgen --install <engine> 用のインストーラー
 ├── ttssrv/         # Flask HTTPサーバー

@@ -16,7 +16,7 @@
 
 
 # Default engine and language used when not specified on the command line.
-# Engines: gtts, pyttsx3, pipertts, silerotts, coquitts, barktts, kokorotts.
+# Engines: gtts, pyttsx3, pipertts, silerotts, coquitts, barktts, kokorotts, qwentts.
 TTS_ENGINE=gtts
 TTS_LANGUAGE=en
 
@@ -72,6 +72,17 @@ KOKOROTTS_MODELS=cache/kokorotts
 # KOKOROTTS_VOICE=af_heart
 # Speech speed multiplier (1.0 = normal).
 # KOKOROTTS_SPEED=1.0
+
+
+# Qwen3-TTS - directory holding one subdirectory per checkpoint (~7 GB for both defaults).
+QWENTTS_MODELS=cache/qwentts
+# Checkpoint of the nine preset speakers, and the one that clones the samples.
+# QWENTTS_MODEL=Qwen3-TTS-12Hz-1.7B-CustomVoice
+# QWENTTS_CLONE_MODEL=Qwen3-TTS-12Hz-0.6B-Base
+# Default voice: a preset speaker (serena, ryan, ...) or a sample name (maria).
+# QWENTTS_VOICE=serena
+# Device (default: cuda when available, else cpu).
+# QWENTTS_DEVICE=cpu
 
 
 # HTTP API server (used by `ttssrv` run on this host; Docker Compose passes only ./.env

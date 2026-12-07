@@ -22,6 +22,7 @@ MODEL_DIRECTORIES = {
     "coquitts": ("COQUITTS_MODELS", "cache/coquitts", "cache/coquitts"),
     "barktts": ("BARKTTS_MODELS", "cache/barktts", "~/.cache/suno/bark_v0"),
     "kokorotts": ("KOKOROTTS_MODELS", "cache/kokorotts", "~/.local/share/ttsgen/kokorotts"),
+    "qwentts": ("QWENTTS_MODELS", "cache/qwentts", "cache/qwentts"),
 }
 
 # The glob patterns that find an engine's models inside its directory.
@@ -31,7 +32,13 @@ MODEL_PATTERNS = {
     "coquitts": ["tts/*"],
     "barktts": ["**/*.pt"],
     "kokorotts": ["*.onnx", "*.bin"],
+    "qwentts": ["*/config.json"],
 }
+
+# Files a complete Qwen3-TTS snapshot holds. An interrupted download keeps the
+# small files and misses a weight file, so config.json alone proves nothing.
+# The engine and its installer share this check.
+QWENTTS_CHECKPOINT_FILES = ("config.json", "model.safetensors", "speech_tokenizer/model.safetensors")
 
 ENGINE_NOTES = {
     "gtts": "cloud - no local models",
@@ -77,6 +84,11 @@ def models_directory(engine: str) -> str:
     return project_path(fallback)
 
 
+def qwentts_checkpoint_complete(local_dir: str | Path) -> bool:
+    """Report whether a Qwen3-TTS checkpoint directory holds every file of a complete snapshot."""
+    return all((Path(local_dir) / name).is_file() for name in QWENTTS_CHECKPOINT_FILES)
+
+
 def engine_model_sources() -> dict[str, tuple[str, list[str]]]:
     """Map each engine to its model directory and the glob patterns that find its models.
 
@@ -91,11 +103,14 @@ def model_display_name(engine: str, rel: Path) -> str:
 
     coqui caches models as tts/tts_models--multilingual--multi-dataset--xtts_v2/.
     We strip the tts/ prefix and restore '/' so the displayed name matches the
-    string users put in COQUITTS_MODEL.
+    string users put in COQUITTS_MODEL. A qwentts checkpoint is found by its
+    config.json and shown as its directory, the name QWENTTS_MODEL takes.
     """
     display = str(rel)
     if engine == "coquitts":
         display = display.removeprefix("tts/").replace("--", "/")
+    if engine == "qwentts":
+        display = str(rel.parent)
     return display
 
 
