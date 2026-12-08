@@ -61,6 +61,10 @@
   equals the tag before it builds and publishes.
 
 #### Fixed
+- A request that fails schema validation (empty or missing `text`, a bad
+  `language`, an unknown field) answers 400 with the reason in `message`
+  (`text: Missing data for required field.`), as the other 400s do; the web
+  UI showed a bare "Bad Request".
 - The server warmup says a short greeting in `TTS_LANGUAGE` (English for a
   language without one) instead of `.`, which `silerotts` and `qwentts`
   refused, so both stayed `tts_engine_warm 0` after loading.
