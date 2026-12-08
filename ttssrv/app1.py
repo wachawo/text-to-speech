@@ -908,11 +908,16 @@ def handle_pool_busy(error):
 
 @app.errorhandler(MarshmallowValidationError)
 def handle_marshmallow_validation_error(error):
-    """Answer 400 when the request payload fails schema validation."""
+    """Answer 400 when the request payload fails schema validation.
+
+    The first failing field travels as `message` ("text: Missing data for
+    required field."), so a client sees why without the server log.
+    """
     logger.warning(f"[{get_req_id()}] Validation error: {error.messages}")
+    body = validation_error_body(error.messages)
     if is_openai_path():
-        return jsonify(validation_error_body(error.messages)), 400
-    return jsonify({"error": "Bad Request", "request_id": get_req_id()}), 400
+        return jsonify(body), 400
+    return jsonify({"error": "Bad Request", "message": body["error"]["message"], "request_id": get_req_id()}), 400
 
 
 @app.errorhandler(ValidationError)

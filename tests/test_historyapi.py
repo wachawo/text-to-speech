@@ -53,10 +53,17 @@ def test_create_defaults_engine_and_language(client, history_dir, app_module):
 
 def test_create_validation_400(client, history_dir):
     """Empty text, a bad language and the stream switch are all rejected."""
-    for body in ({"text": ""}, {}, {"text": "hi", "language": "english"}, {"text": "hi", "stream": True}):
+    cases = (
+        ({"text": ""}, "text"),
+        ({}, "text"),
+        ({"text": "hi", "language": "english"}, "language"),
+        ({"text": "hi", "stream": True}, "stream"),
+    )
+    for body, field in cases:
         resp = client.post("/api/history", json=body)
         assert resp.status_code == 400, body
-        assert set(resp.get_json().keys()) == {"error", "request_id"}
+        assert set(resp.get_json().keys()) == {"error", "message", "request_id"}
+        assert resp.get_json()["message"].startswith(f"{field}: "), body
     assert not history_dir.exists()
 
 
