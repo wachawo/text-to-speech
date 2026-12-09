@@ -25,7 +25,7 @@ jobs:
             echo "pyproject.toml has version $VERSION, the tag is $TAG" >&2
             exit 1
           fi
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Install system audio libs
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg libsndfile1 libportaudio2
       - name: Run the tests on the tagged commit
@@ -50,7 +50,7 @@ jobs:
           fi
           cat release-notes.md
       - name: Create the GitHub Release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           name: ${{ github.ref_name }}
           body_path: release-notes.md
