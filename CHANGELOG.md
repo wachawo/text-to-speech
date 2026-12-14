@@ -19,6 +19,8 @@
   already there.
 
 #### Changed
+- The package description and keywords in `pyproject.toml` name every
+  engine, Kokoro and Qwen3-TTS included, and the HTTP server.
 - The default API port is 5052 instead of 5000 (`TTS_PORT`, the compose
   files, the image `EXPOSE`, the `ttsapi` default `TTS_URL`, the examples and
   the docs). A deployment that sets `TTS_PORT` keeps its port; one that relied
